@@ -1,0 +1,16 @@
+spring:
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  application:
+    name: base-service
+  cloud:
+    config:
+      uri: ${CONFIG_SERVICE_URL:http://localhost:9000}
+      username: ${CONFIG_NAME:quangnv_dev}
+      password: ${CONFIG_PASSWORD}
+      fail-fast: true
+logging:
+  level:
+    org.springframework:
+      cloud: ${LOG_LEVEL:INFO}
+      security: ${LOG_LEVEL:INFO}
