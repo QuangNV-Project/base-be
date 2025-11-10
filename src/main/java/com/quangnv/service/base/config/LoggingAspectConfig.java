@@ -1,4 +1,4 @@
-package com.quangnv.service.auth.config;
+package com.quangnv.service.base.config;
 
 import com.nimbusds.jose.shaded.gson.Gson;
 import com.quangnv.service.utility_shared.util.CommonUtil;
@@ -24,7 +24,7 @@ import java.util.Map;
 @Slf4j
 @Component
 public class LoggingAspectConfig {
-    @Around("execution(* com.quangnv.service.auth.controller..*(..)))")
+    @Around("execution(* com.quangnv.service.base.controller..*(..)))")
     public Object profileAllMethods(ProceedingJoinPoint proceedingJoinPoint) throws Throwable {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder
                 .currentRequestAttributes()).getRequest();

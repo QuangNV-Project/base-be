@@ -1,4 +1,4 @@
-package com.quangnv.service.auth.controller;
+package com.quangnv.service.base.controller;
 
 import com.quangnv.service.utility_shared.dto.ApiResponse;
 import org.springframework.http.ResponseEntity;

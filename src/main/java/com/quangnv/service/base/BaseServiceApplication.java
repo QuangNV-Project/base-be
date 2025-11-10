@@ -1,4 +1,4 @@
-package com.quangnv.service.auth;
+package com.quangnv.service.base;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -9,7 +9,7 @@ pipeline {
     environment {
         // Docker Hub credentials (configure in Jenkins Credentials)
         DOCKERHUB_CREDENTIALS = credentials('dockerhub-credentials')
-        DOCKERHUB_IMAGE = 'quangnv1911/auth-service'
+        DOCKERHUB_IMAGE = 'quangnv1911/base-service'
 
         // GitHub credentials for Maven (configure in Jenkins)
         GITHUB_CREDENTIALS = credentials('github-credentials')
@@ -188,8 +188,8 @@ pipeline {
                         // Stop & remove old container
                         sh '''
                             ssh -o StrictHostKeyChecking=no -i ${SSH_KEY} -p ${REMOTE_PORT} ${REMOTE_USER}@${REMOTE_HOST} '
-                                docker stop auth-service || true
-                                docker rm auth-service || true
+                                docker stop base-service || true
+                                docker rm base-service || true
                             '
                         '''
 
@@ -198,11 +198,11 @@ pipeline {
                             ssh -o StrictHostKeyChecking=no -i ${SSH_KEY} -p ${REMOTE_PORT} ${REMOTE_USER}@${REMOTE_HOST} '
                                 cd ./root_project
                                 ENV_FILE=".env.dev"
-                                PORT_VAR="AUTH_SERVICE_PORT"
+                                PORT_VAR="BASE_SERVICE_PORT"
                                 source ./infra/\$ENV_FILE
                                 eval "PORT=\\$\$PORT_VAR"
                                 echo "Running on Server A (dev) -> Port: \$PORT"
-                                docker run -d --name auth-service \\
+                                docker run -d --name base-service \\
                                     --env-file ./infra/\$ENV_FILE \\
                                     -p \$PORT:\$PORT \\
                                     --restart unless-stopped \\
@@ -249,8 +249,8 @@ pipeline {
                         // Stop & remove old container
                         sh '''
                             ssh -o StrictHostKeyChecking=no -i ${SSH_KEY} -p ${REMOTE_PORT} ${REMOTE_USER}@${REMOTE_HOST} '
-                                docker stop auth-service || true
-                                docker rm auth-service || true
+                                docker stop base-service || true
+                                docker rm base-service || true
                             '
                         '''
 
@@ -259,11 +259,11 @@ pipeline {
                             ssh -o StrictHostKeyChecking=no -i ${SSH_KEY} -p ${REMOTE_PORT} ${REMOTE_USER}@${REMOTE_HOST} '
                                 cd ./root_project
                                 ENV_FILE=".env.prod"
-                                PORT_VAR="AUTH_SERVICE_PORT"
+                                PORT_VAR="BASE_SERVICE_PORT"
                                 source ./infra/\$ENV_FILE
                                 eval "PORT=\\$\$PORT_VAR"
                                 echo "Running on Server B (main) -> Port: \$PORT"
-                                docker run -d --name auth-service \\
+                                docker run -d --name base-service \\
                                     --env-file ./infra/\$ENV_FILE \\
                                     -p \$PORT:\$PORT \\
                                     --restart unless-stopped \\

@@ -1,4 +1,4 @@
-package com.quangnv.service.auth.config;
+package com.quangnv.service.base.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -11,7 +11,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Optional;
 
 @Configuration
-@ComponentScan(basePackages = "com.quangnv.service.auth")
+@ComponentScan(basePackages = "com.quangnv.service.base")
 public class AuditConfig {
     @Bean
     public AuditorAware<String> auditorAware() {

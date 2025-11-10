@@ -1,4 +1,4 @@
-package com.quangnv.service.auth.base;
+package com.quangnv.service.base.base;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;
